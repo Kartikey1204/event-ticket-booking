@@ -3,6 +3,7 @@ import cors from 'cors';
 import mongoose from 'mongoose';
 import authRoutes from './routes/authRoutes';
 import eventRoutes from './routes/eventRoutes';
+import bookingRoutes from './routes/bookingRoutes';
 import { HttpError } from './utils/HttpError';
 
 const app = express();
@@ -12,6 +13,7 @@ app.use(express.json());
 
 app.use('/api/auth', authRoutes);
 app.use('/api/events', eventRoutes);
+app.use('/api/bookings', bookingRoutes);
 
 // any error thrown in a route ends up here
 // (express needs all 4 params to know this is an error handler)

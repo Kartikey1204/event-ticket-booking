@@ -6,7 +6,9 @@ import {
   searchEvents,
   updateEvent,
   deleteEvent,
+  addSeats,
 } from '../services/eventService';
+import { bookTickets } from '../services/bookingService';
 
 const router = Router();
 
@@ -33,6 +35,15 @@ router.put('/:id', requireAdmin, async (req, res) => {
 router.delete('/:id', requireAdmin, async (req, res) => {
   await deleteEvent(req.params.id as string);
   res.status(204).send();
+});
+
+router.post('/:id/book', async (req, res) => {
+  const booking = await bookTickets(req.user!.id, req.params.id as string, req.body.tickets);
+  res.status(201).json(booking);
+});
+
+router.post('/:id/add-seats', requireAdmin, async (req, res) => {
+  res.json(await addSeats(req.params.id as string, req.body.seats));
 });
 
 export default router;

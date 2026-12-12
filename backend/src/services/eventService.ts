@@ -1,5 +1,6 @@
 import { Event } from '../models/Event';
 import { HttpError } from '../utils/HttpError';
+import { isPositiveWholeNumber } from '../utils/validation';
 
 type EventInput = {
   eventCode?: string;
@@ -82,4 +83,20 @@ export async function deleteEvent(id: string) {
   if (!event) {
     throw new HttpError(404, 'Event not found');
   }
+}
+
+export async function addSeats(id: string, seats: unknown) {
+  if (!isPositiveWholeNumber(seats)) {
+    throw new HttpError(400, 'Seats must be a whole number of at least 1');
+  }
+
+  const event = await Event.findByIdAndUpdate(
+    id,
+    { $inc: { seatsAvailable: seats } },
+    { returnDocument: 'after' }
+  );
+  if (!event) {
+    throw new HttpError(404, 'Event not found');
+  }
+  return event;
 }
