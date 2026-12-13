@@ -1,0 +1,45 @@
+
+> backend@1.0.0 test:coverage
+> vitest run --coverage
+
+
+ RUN  v5.1.2 /Users/kartikeysingh/Documents/GitHub/event-ticket-booking/backend
+      Coverage enabled with v8
+
+ ✓ tests/bookings.test.ts (22 tests) 732ms
+ ✓ tests/auth.test.ts (7 tests) 727ms
+ ✓ tests/events.test.ts (19 tests) 389ms
+
+ Test Files  3 passed (3)
+      Tests  48 passed (48)
+   Start at  09:49:17
+   Duration  2.71s (tests 76%, setup 14%, import 8%, transform 1%, worker 1%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |      92 |     90.1 |     100 |   91.97 |                   
+ src               |     100 |      100 |     100 |     100 |                   
+  app.ts           |     100 |      100 |     100 |     100 |                   
+ src/middleware    |      68 |    64.28 |     100 |      68 |                   
+  auth.ts          |     100 |      100 |     100 |     100 |                   
+  errorHandler.ts  |   42.85 |     37.5 |     100 |   42.85 | 18-28             
+ src/models        |     100 |      100 |     100 |     100 |                   
+  Booking.ts       |     100 |      100 |     100 |     100 |                   
+  Event.ts         |     100 |      100 |     100 |     100 |                   
+  User.ts          |     100 |      100 |     100 |     100 |                   
+ src/routes        |     100 |      100 |     100 |     100 |                   
+  authRoutes.ts    |     100 |      100 |     100 |     100 |                   
+  bookingRoutes.ts |     100 |      100 |     100 |     100 |                   
+  eventRoutes.ts   |     100 |      100 |     100 |     100 |                   
+ src/services      |    93.4 |    94.36 |     100 |   93.58 |                   
+  authService.ts   |   94.44 |    94.11 |     100 |   94.44 | 36                
+  ...ingService.ts |   89.65 |       95 |     100 |   91.66 | 36-37             
+  eventService.ts  |   95.45 |    94.11 |     100 |   94.44 | 84,99             
+ src/utils         |     100 |      100 |     100 |     100 |                   
+  HttpError.ts     |     100 |      100 |     100 |     100 |                   
+  validation.ts    |     100 |      100 |     100 |     100 |                   
+ tests             |     100 |      100 |     100 |     100 |                   
+  helpers.ts       |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------
