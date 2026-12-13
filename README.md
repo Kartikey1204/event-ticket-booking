@@ -2,6 +2,11 @@
 
 A full-stack event ticket booking app built as a TDD kata. Users can sign up, browse and search upcoming events, book tickets and cancel bookings. Admins can create, update and delete events and add seats.
 
+**🌐 Live demo:** https://event-ticket-booking-sooty.vercel.app
+Demo admin login: `admin@eventbooking.com` / `admin123` (or sign up as a normal user)
+
+> The backend runs on Render's free plan, so the first request after a while can take ~50 seconds while the server wakes up.
+
 The backend was built test-first (Red → Green → Refactor), which you can follow in the commit history.
 
 ## ✨ Features
